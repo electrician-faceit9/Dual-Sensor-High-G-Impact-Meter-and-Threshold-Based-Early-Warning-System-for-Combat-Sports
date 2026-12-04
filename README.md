@@ -173,7 +173,7 @@ Gözlemler:
 - Her koşu bir kez yapıldı. Ham loglar: [docs/veri/hafta5](docs/veri/hafta5). Ayrıntı: [Hafta 5 notu](docs/hafta5_sensor_dogrulama.md).
 
 ### Genel kurallar
-Bu sözleşme yazılım ekibinin README'sindeki "Arayüz sözleşmesi" ile ortaktır (HAM paketi ve USB çerçevesi onların önerisi). Kart tarafındaki çalışan hali [`firmware/09_darbe_verici/protokol.h`](firmware/09_darbe_verici/protokol.h) (aynı kopyası alıcıda); verici `09_darbe_verici`, alıcı `10_cerceveli_alici`. 04/05/08 kodları Hafta 5 testlerinin kodlarıdır, bu sözleşmeye uymaz (TEST paketi, metin çıktısı).
+Bu sözleşme yazılım ekibinin README'sindeki "Arayüz sözleşmesi" ile ortaktır (HAM paketi ve USB çerçevesi onların önerisi). Kart tarafındaki çalışan hali [`firmware/09_darbe_verici/protokol.h`](firmware/09_darbe_verici/protokol.h) (aynı kopyası alıcıda); verici `09_darbe_verici`, alıcı `10_cerceveli_alici`. 04/05 kodları Hafta 5 testlerinin kodlarıdır, bu sözleşmeye uymaz (TEST paketi, metin çıktısı).
 
 - Bayt sırası: little-endian. Yapı `__attribute__((packed))`, dolgu baytı yok.
 - Her paketin 1. baytı `protokol_surumu`, 2. baytı `paket_tipi`. Yeni alan gerekirse paketin sonuna eklenir ve sürüm artar.
@@ -272,7 +272,7 @@ Olay penceresi: tetikten önce 160 + sonra 320 = 480 örnek (50 + 100 ms). Tetik
 10. **Pil süresi:** ≥2 saat hedefi karşılanıyor mu? Ölçülen süre: ___
 11. **Montaj:** Kafa bandı ile kask montajı arasındaki tepe ivme farkı: ___
 12. **Δv referansı:** Düşürme testinde çarpma hızı düşme yüksekliğinden hesaplanacak. Hata kaynakları (sürtünme, sekme): ___
-13. **ADXL375 kartının doğrulanması:** DEVID ADXL345 ile aynı (0xE5). Durağanken Z ekseninin yaklaşık 20 LSB olması bekleniyor. Ölçülen (Hafta 5, beş açılış): DEVID 0xE5; durgun ortalama Z = 12.66–15.22 LSB, X = 7.08–9.77 LSB, Y = 6.94–9.16 LSB. Z beklenenden düşük, X ve Y sıfırdan farklı; bu fark eksen ofsetlerinden olabilir (veri sayfası: 0 g ofset tipik ±400 mg, en kötü ±6000 mg). Altı yüzlü kalibrasyon: ___
+13. **ADXL375 kartının doğrulanması:** DEVID ADXL345 ile aynı (0xE5). Durağanken Z ekseninin yaklaşık 20 LSB olması bekleniyor. Ölçülen (Hafta 5, beş açılış): DEVID 0xE5; durgun ortalama Z = 12.66–15.22 LSB, X = 7.08–9.77 LSB, Y = 6.94–9.16 LSB. Cevap (Hafta 6, altı yüzlü statik kontrol): fark eksen ofsetlerinden; ofset X 6.96, Y 9.40, Z −7.55 LSB (349, 483, −379 mg), duyarlılık 19.45–19.95 LSB/g (veri sayfası 18.4–22.6); kalibrasyonla altı konumda bileşke 1.001–1.011 g. Bkz. "Doğrulama (Hafta 6)".
 
 ---
 
