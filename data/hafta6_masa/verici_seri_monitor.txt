@@ -1,0 +1,126 @@
+# Verici MAC: B8:1F:3F:FD:AB:44
+# Alici MAC: 48:F6:EE:12:9D:A8 (unicast)
+# ADXL375 DEVID = 0xE5 (beklenen 0xE5)
+# MPU6050 WHO_AM_I = 0xFF (beklenen 0x68)
+# HATA: MPU6050 WHO_AM_I yanlis
+# Verici MAC: B8:1F:3F:FD:AB:44
+# Alici MAC: 48:F6:EE:12:9D:A8 (unicast)
+# ADXL375 DEVID = 0xE5 (beklenen 0xE5)
+# MPU6050 WHO_AM_I = 0x68 (beklenen 0x68)
+# tetik: 10.0 g | pencere: 160 + 320 ornek | DURUM: 1000 ms | tekrar: 3 | kalibrasyon: ofset 0.0/0.0/0.0 LSB, 20.5 LSB/g
+# adxl ornek/s: 3189.8, mpu ornek/s: 997.0, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 5 | paket tamam: 4, tekrar: 0, vazgecilen: 0, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.8, mpu ornek/s: 997.8, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 10 | paket tamam: 9, tekrar: 0, vazgecilen: 0, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3190.2, mpu ornek/s: 997.0, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 15 | paket tamam: 14, tekrar: 0, vazgecilen: 0, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3190.2, mpu ornek/s: 998.2, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 20 | paket tamam: 19, tekrar: 0, vazgecilen: 0, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.8, mpu ornek/s: 997.0, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 25 | paket tamam: 24, tekrar: 0, vazgecilen: 0, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.4, mpu ornek/s: 998.2, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 30 | paket tamam: 29, tekrar: 0, vazgecilen: 0, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3190.4, mpu ornek/s: 997.0, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 35 | paket tamam: 34, tekrar: 0, vazgecilen: 0, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.4, mpu ornek/s: 996.0, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 40 | paket tamam: 38, tekrar: 3, vazgecilen: 1, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3190.4, mpu ornek/s: 997.2, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 45 | paket tamam: 44, tekrar: 3, vazgecilen: 1, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.2, mpu ornek/s: 997.4, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 50 | paket tamam: 49, tekrar: 3, vazgecilen: 1, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3190.0, mpu ornek/s: 997.4, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 55 | paket tamam: 54, tekrar: 3, vazgecilen: 1, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.8, mpu ornek/s: 998.2, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 60 | paket tamam: 59, tekrar: 3, vazgecilen: 1, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.4, mpu ornek/s: 996.8, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 65 | paket tamam: 64, tekrar: 3, vazgecilen: 1, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.8, mpu ornek/s: 998.4, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 70 | paket tamam: 69, tekrar: 3, vazgecilen: 1, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.8, mpu ornek/s: 994.2, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 75 | paket tamam: 73, tekrar: 7, vazgecilen: 2, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.4, mpu ornek/s: 993.8, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 80 | paket tamam: 76, tekrar: 12, vazgecilen: 3, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.8, mpu ornek/s: 990.0, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 85 | paket tamam: 79, tekrar: 23, vazgecilen: 5, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3190.0, mpu ornek/s: 995.6, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 90 | paket tamam: 84, tekrar: 26, vazgecilen: 6, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.2, mpu ornek/s: 997.2, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 95 | paket tamam: 89, tekrar: 26, vazgecilen: 6, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3190.2, mpu ornek/s: 998.0, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 100 | paket tamam: 94, tekrar: 26, vazgecilen: 6, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.0, mpu ornek/s: 991.6, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 105 | paket tamam: 96, tekrar: 32, vazgecilen: 8, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3190.0, mpu ornek/s: 991.4, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 110 | paket tamam: 98, tekrar: 42, vazgecilen: 11, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.4, mpu ornek/s: 990.6, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 115 | paket tamam: 101, tekrar: 51, vazgecilen: 13, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.8, mpu ornek/s: 996.4, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 120 | paket tamam: 106, tekrar: 53, vazgecilen: 13, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3190.2, mpu ornek/s: 995.8, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 125 | paket tamam: 112, tekrar: 54, vazgecilen: 13, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.0, mpu ornek/s: 997.4, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 130 | paket tamam: 116, tekrar: 54, vazgecilen: 13, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.8, mpu ornek/s: 997.0, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 135 | paket tamam: 121, tekrar: 54, vazgecilen: 13, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.6, mpu ornek/s: 994.6, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 140 | paket tamam: 126, tekrar: 59, vazgecilen: 13, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.6, mpu ornek/s: 994.4, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 145 | paket tamam: 130, tekrar: 62, vazgecilen: 14, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.8, mpu ornek/s: 997.8, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 150 | paket tamam: 135, tekrar: 62, vazgecilen: 14, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.2, mpu ornek/s: 996.2, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 155 | paket tamam: 140, tekrar: 62, vazgecilen: 14, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.8, mpu ornek/s: 997.6, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 160 | paket tamam: 146, tekrar: 62, vazgecilen: 14, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.6, mpu ornek/s: 997.2, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 165 | paket tamam: 150, tekrar: 62, vazgecilen: 14, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.2, mpu ornek/s: 992.0, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 170 | paket tamam: 153, tekrar: 69, vazgecilen: 16, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.8, mpu ornek/s: 994.2, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 175 | paket tamam: 158, tekrar: 72, vazgecilen: 17, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.2, mpu ornek/s: 997.8, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 180 | paket tamam: 163, tekrar: 72, vazgecilen: 17, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.6, mpu ornek/s: 997.4, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 185 | paket tamam: 167, tekrar: 72, vazgecilen: 17, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.6, mpu ornek/s: 998.2, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 190 | paket tamam: 173, tekrar: 72, vazgecilen: 17, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.0, mpu ornek/s: 995.0, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 195 | paket tamam: 176, tekrar: 75, vazgecilen: 18, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.6, mpu ornek/s: 987.2, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 200 | paket tamam: 176, tekrar: 90, vazgecilen: 23, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.0, mpu ornek/s: 987.6, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 205 | paket tamam: 177, tekrar: 102, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.0, mpu ornek/s: 996.4, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 210 | paket tamam: 183, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.2, mpu ornek/s: 997.0, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 215 | paket tamam: 188, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.0, mpu ornek/s: 998.2, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 220 | paket tamam: 193, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.2, mpu ornek/s: 997.2, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 225 | paket tamam: 198, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.6, mpu ornek/s: 998.0, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 230 | paket tamam: 203, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.2, mpu ornek/s: 996.8, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 235 | paket tamam: 208, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.4, mpu ornek/s: 998.0, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 240 | paket tamam: 213, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.0, mpu ornek/s: 997.0, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 245 | paket tamam: 218, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.6, mpu ornek/s: 998.0, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 250 | paket tamam: 223, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.2, mpu ornek/s: 997.6, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 255 | paket tamam: 228, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.2, mpu ornek/s: 998.4, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 260 | paket tamam: 233, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.8, mpu ornek/s: 997.6, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 265 | paket tamam: 238, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.6, mpu ornek/s: 997.6, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 270 | paket tamam: 243, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.2, mpu ornek/s: 997.2, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 275 | paket tamam: 248, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.6, mpu ornek/s: 998.2, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 280 | paket tamam: 253, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.4, mpu ornek/s: 996.6, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 285 | paket tamam: 258, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.4, mpu ornek/s: 998.8, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 290 | paket tamam: 263, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.2, mpu ornek/s: 997.2, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 295 | paket tamam: 268, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.8, mpu ornek/s: 998.2, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 300 | paket tamam: 273, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.2, mpu ornek/s: 997.2, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 305 | paket tamam: 277, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.6, mpu ornek/s: 997.6, mpu_hata: 0 | olay: 0, bastirilan: 0, durum: 310 | paket tamam: 283, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# OLAY sira=312 t=313911594 us tepe=19.41 g hic15=0.5 dv=0.069 m/s sure=312 us seviye=0 bayrak=0x00 | MPU tepe=1.22 g | hesap 136700 us, HIC taranan 51/479
+# OLAY sira=312 gonderildi: tetik kapali 248452 us
+# adxl ornek/s: 3189.2, mpu ornek/s: 969.2, mpu_hata: 0 | olay: 1, bastirilan: 0, durum: 315 | paket tamam: 315, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# OLAY sira=316 t=316803381 us tepe=26.24 g hic15=1.1 dv=0.078 m/s sure=312 us seviye=0 bayrak=0x00 | MPU tepe=1.19 g | hesap 133659 us, HIC taranan 48/479
+# OLAY sira=316 gonderildi: tetik kapali 242819 us
+# OLAY sira=320 t=319679087 us tepe=19.25 g hic15=0.6 dv=0.060 m/s sure=625 us seviye=0 bayrak=0x00 | MPU tepe=1.20 g | hesap 153076 us, HIC taranan 60/479
+# OLAY sira=320 gonderildi: tetik kapali 259572 us
+# adxl ornek/s: 3189.2, mpu ornek/s: 940.2, mpu_hata: 0 | olay: 3, bastirilan: 0, durum: 320 | paket tamam: 374, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# OLAY sira=324 t=322528993 us tepe=17.10 g hic15=0.4 dv=0.084 m/s sure=312 us seviye=0 bayrak=0x00 | MPU tepe=1.16 g | hesap 137205 us, HIC taranan 50/479
+# OLAY sira=324 gonderildi: tetik kapali 248434 us
+# OLAY sira=327 t=325157744 us tepe=25.11 g hic15=1.0 dv=0.045 m/s sure=312 us seviye=0 bayrak=0x00 | MPU tepe=1.20 g | hesap 186225 us, HIC taranan 80/479
+# OLAY sira=327 gonderildi: tetik kapali 293494 us
+# adxl ornek/s: 3188.6, mpu ornek/s: 933.0, mpu_hata: 0 | olay: 5, bastirilan: 0, durum: 325 | paket tamam: 433, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# OLAY sira=332 t=328594862 us tepe=17.19 g hic15=0.4 dv=0.023 m/s sure=312 us seviye=0 bayrak=0x00 | MPU tepe=1.18 g | hesap 136792 us, HIC taranan 50/479
+# OLAY sira=332 gonderildi: tetik kapali 242835 us
+# adxl ornek/s: 3189.4, mpu ornek/s: 970.0, mpu_hata: 0 | olay: 6, bastirilan: 0, durum: 330 | paket tamam: 464, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# OLAY sira=336 t=332123955 us tepe=26.49 g hic15=1.1 dv=0.075 m/s sure=312 us seviye=0 bayrak=0x00 | MPU tepe=1.24 g | hesap 192313 us, HIC taranan 84/479
+# OLAY sira=336 gonderildi: tetik kapali 302570 us
+# OLAY sira=340 t=335218975 us tepe=19.50 g hic15=0.5 dv=0.073 m/s sure=312 us seviye=0 bayrak=0x00 | MPU tepe=1.22 g | hesap 136618 us, HIC taranan 51/479
+# OLAY sira=340 gonderildi: tetik kapali 242524 us
+# adxl ornek/s: 3188.6, mpu ornek/s: 931.0, mpu_hata: 0 | olay: 8, bastirilan: 0, durum: 335 | paket tamam: 523, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# OLAY sira=344 t=338047223 us tepe=14.98 g hic15=0.3 dv=0.023 m/s sure=312 us seviye=0 bayrak=0x00 | MPU tepe=1.18 g | hesap 179723 us, HIC taranan 73/479
+# OLAY sira=344 gonderildi: tetik kapali 284758 us
+# OLAY sira=348 t=341212308 us tepe=17.01 g hic15=0.4 dv=0.058 m/s sure=312 us seviye=0 bayrak=0x00 | MPU tepe=1.22 g | hesap 135834 us, HIC taranan 50/479
+# OLAY sira=348 gonderildi: tetik kapali 243938 us
+# adxl ornek/s: 3189.0, mpu ornek/s: 935.6, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 340 | paket tamam: 582, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.6, mpu ornek/s: 997.4, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 345 | paket tamam: 587, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.6, mpu ornek/s: 998.0, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 350 | paket tamam: 592, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.6, mpu ornek/s: 997.4, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 355 | paket tamam: 598, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.2, mpu ornek/s: 997.8, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 360 | paket tamam: 603, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.6, mpu ornek/s: 997.2, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 365 | paket tamam: 607, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.4, mpu ornek/s: 997.8, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 370 | paket tamam: 613, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3189.0, mpu ornek/s: 997.4, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 375 | paket tamam: 618, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.8, mpu ornek/s: 998.4, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 380 | paket tamam: 623, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.8, mpu ornek/s: 997.2, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 385 | paket tamam: 628, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.2, mpu ornek/s: 998.0, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 390 | paket tamam: 633, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.8, mpu ornek/s: 996.8, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 395 | paket tamam: 638, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3187.8, mpu ornek/s: 998.6, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 400 | paket tamam: 643, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.6, mpu ornek/s: 997.0, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 405 | paket tamam: 648, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.2, mpu ornek/s: 998.2, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 410 | paket tamam: 652, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3187.8, mpu ornek/s: 997.2, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 415 | paket tamam: 658, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.4, mpu ornek/s: 997.8, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 420 | paket tamam: 663, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.6, mpu ornek/s: 997.4, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 425 | paket tamam: 668, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.0, mpu ornek/s: 997.8, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 430 | paket tamam: 673, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.6, mpu ornek/s: 997.0, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 435 | paket tamam: 678, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.4, mpu ornek/s: 998.0, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 440 | paket tamam: 683, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3161.2, mpu ornek/s: 986.8, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 445 | paket tamam: 688, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.8, mpu ornek/s: 998.0, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 450 | paket tamam: 693, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.6, mpu ornek/s: 996.8, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 455 | paket tamam: 698, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3187.8, mpu ornek/s: 998.6, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 460 | paket tamam: 703, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.6, mpu ornek/s: 997.0, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 465 | paket tamam: 708, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3161.6, mpu ornek/s: 987.8, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 470 | paket tamam: 713, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.4, mpu ornek/s: 997.4, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 475 | paket tamam: 718, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0
+# adxl ornek/s: 3188.8, mpu ornek/s: 997.8, mpu_hata: 0 | olay: 10, bastirilan: 0, durum: 480 | paket tamam: 723, tekrar: 104, vazgecilen: 27, send_hatasi: 0, zaman_asimi: 0

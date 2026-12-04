@@ -1,0 +1,67 @@
+# ADXL375 DEVID = 0xE5 (beklenen 0xE5)
+# MPU6050 WHO_AM_I = 0x68 (beklenen 0x68)
+# Statik kontrol: 6 konum, her biri 10 s (ADXL375 3200 Hz)
+
+>> 1/6: Karti '+Z yukari (kart duz, bilesenler ustte)' konumuna getir, Enter'a bas, birakip dokunma.
+   olculuyor...
+KONUM,1,+Z yukari (kart duz, bilesenler ustte)
+  ADXL375 ort (LSB):  X 5.87  Y 8.31  Z 12.36 | std X 5.6 Y 5.8 Z 7.8 | n 31872, fifo_tasmasi 0
+  MPU6050 ivme (g):   X -0.0306  Y 0.0375  Z 1.0821  (2048 LSB/g ile)
+  MPU6050 jiro (deg/s): X -2.94 Y 1.04 Z 0.80 | std X 0.06 Y 0.07 Z 0.06 (hareket varsa std buyur)
+>> Tekrar olcmek icin r + Enter, devam icin Enter.
+
+>> 2/6: Karti '-Z yukari (kart ters)' konumuna getir, Enter'a bas, birakip dokunma.
+   olculuyor...
+KONUM,2,-Z yukari (kart ters)
+  ADXL375 ort (LSB):  X 5.25  Y 7.57  Z -27.46 | std X 5.6 Y 5.7 Z 8.2 | n 31871, fifo_tasmasi 0
+  MPU6050 ivme (g):   X 0.0239  Y 0.0364  Z -0.9593  (2048 LSB/g ile)
+  MPU6050 jiro (deg/s): X -2.95 Y 1.04 Z 0.81 | std X 0.06 Y 0.07 Z 0.06 (hareket varsa std buyur)
+>> Tekrar olcmek icin r + Enter, devam icin Enter.
+
+>> 3/6: Karti '+X yukari (X oku yukari)' konumuna getir, Enter'a bas, birakip dokunma.
+   olculuyor...
+KONUM,3,+X yukari (X oku yukari)
+  ADXL375 ort (LSB):  X 26.91  Y 8.03  Z -6.03 | std X 5.8 Y 5.8 Z 7.9 | n 31860, fifo_tasmasi 0
+  MPU6050 ivme (g):   X -0.0030  Y -0.9841  Z 0.0975  (2048 LSB/g ile)
+  MPU6050 jiro (deg/s): X -2.95 Y 1.04 Z 0.83 | std X 0.23 Y 0.16 Z 0.14 (hareket varsa std buyur)
+>> Tekrar olcmek icin r + Enter, devam icin Enter.
+
+>> 4/6: Karti '-X yukari (X oku asagi)' konumuna getir, Enter'a bas, birakip dokunma.
+   olculuyor...
+KONUM,4,-X yukari (X oku asagi)
+  ADXL375 ort (LSB):  X -12.99  Y 8.46  Z -7.26 | std X 5.8 Y 5.8 Z 7.8 | n 31855, fifo_tasmasi 0
+  MPU6050 ivme (g):   X 0.0171  Y 1.0109  Z -0.0035  (2048 LSB/g ile)
+  MPU6050 jiro (deg/s): X -2.97 Y 1.04 Z 0.81 | std X 0.06 Y 0.07 Z 0.06 (hareket varsa std buyur)
+>> Tekrar olcmek icin r + Enter, devam icin Enter.
+
+>> 5/6: Karti '+Y yukari (Y oku yukari)' konumuna getir, Enter'a bas, birakip dokunma.
+   olculuyor...
+KONUM,5,+Y yukari (Y oku yukari)
+  ADXL375 ort (LSB):  X 6.08  Y 28.85  Z -7.49 | std X 5.5 Y 5.9 Z 7.9 | n 31848, fifo_tasmasi 0
+  MPU6050 ivme (g):   X 1.0140  Y 0.0072  Z 0.0678  (2048 LSB/g ile)
+  MPU6050 jiro (deg/s): X -2.97 Y 0.80 Z 0.84 | std X 0.08 Y 1.38 Z 0.11 (hareket varsa std buyur)
+>> Tekrar olcmek icin r + Enter, devam icin Enter.
+
+>> 6/6: Karti '-Y yukari (Y oku asagi)' konumuna getir, Enter'a bas, birakip dokunma.
+   olculuyor...
+KONUM,6,-Y yukari (Y oku asagi)
+  ADXL375 ort (LSB):  X 5.96  Y -10.06  Z -4.75 | std X 5.7 Y 5.9 Z 7.9 | n 31849, fifo_tasmasi 0
+  MPU6050 ivme (g):   X -0.9881  Y 0.0119  Z 0.1111  (2048 LSB/g ile)
+  MPU6050 jiro (deg/s): X -2.98 Y 1.02 Z 0.82 | std X 0.06 Y 0.17 Z 0.07 (hareket varsa std buyur)
+>> Tekrar olcmek icin r + Enter, devam icin Enter.
+
+# ===== SONUC =====
+# ADXL375 ofset (LSB):        X 6.96  Y 9.40  Z -7.55
+# ADXL375 duyarlilik (LSB/g): X 19.95  Y 19.45  Z 19.91  (veri sayfasi 18.4-22.6, tipik 20.5)
+# ADXL375 ofset (mg):         X 349  Y 483  Z -379  (veri sayfasi tipik +-400 mg)
+# Her konumda bilesik ivme (g): ADXL375 kalibrasyonlu, ADXL375 20.5 LSB/g ve ofset 0 ile, MPU6050:
+#   1 +Z yukari (kart duz, bilesenler ustte)   1.003  0.781  1.083
+#   2 -Z yukari (kart ters)                    1.008  1.413  0.960
+#   3 +X yukari (X oku yukari)                 1.005  1.401  0.989
+#   4 -X yukari (X oku asagi)                  1.001  0.835  1.011
+#   5 +Y yukari (Y oku yukari)                 1.001  1.484  1.016
+#   6 -Y yukari (Y oku asagi)                  1.011  0.616  0.994
+# 09_darbe_verici'ye yapistir:
+const double   OFSET_LSB[3] = {6.96, 9.40, -7.55};
+const double   LSB_PER_G[3] = {19.946, 19.451, 19.908};
+# BITTI

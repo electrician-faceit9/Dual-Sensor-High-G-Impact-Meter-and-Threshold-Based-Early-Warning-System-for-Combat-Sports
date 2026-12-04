@@ -138,7 +138,7 @@ Ayrıntılı not: [Hafta 1: Çalışma ortamı kurulumu](docs/hafta1_ortam_kurul
 
 ---
 
-## 5. Kablosuz paket sözleşmesi (taslak)
+## 5. Kablosuz paket sözleşmesi (protokol sürümü 2, yazılım ekibiyle ortak)
 
 ### Kablosuz yöntem seçimi
 
@@ -173,7 +173,12 @@ Gözlemler:
 - Her koşu bir kez yapıldı. Ham loglar: [docs/veri/hafta5](docs/veri/hafta5). Ayrıntı: [Hafta 5 notu](docs/hafta5_sensor_dogrulama.md).
 
 ### Genel kurallar
+Bu sözleşme yazılım ekibinin README'sindeki "Arayüz sözleşmesi" ile ortaktır (HAM paketi ve USB çerçevesi onların önerisi). Kart tarafındaki çalışan hali [`firmware/09_darbe_verici/protokol.h`](firmware/09_darbe_verici/protokol.h) (aynı kopyası alıcıda); verici `09_darbe_verici`, alıcı `10_cerceveli_alici`. 04/05/08 kodları Hafta 5 testlerinin kodlarıdır, bu sözleşmeye uymaz (TEST paketi, metin çıktısı).
+
 - Bayt sırası: little-endian. Yapı `__attribute__((packed))`, dolgu baytı yok.
+- Her paketin 1. baytı `protokol_surumu`, 2. baytı `paket_tipi`. Yeni alan gerekirse paketin sonuna eklenir ve sürüm artar.
+- Kart yalnız tetiklenince olay gönderir: 1 ÖZET + 26 HAM parça. Arada 1 s'de bir DURUM gönderir.
+- Gönderim alıcının MAC adresine (unicast). Onay (ACK) gelmeyen paket en çok 3 kez yeniden gönderilir; alıcı art arda gelen birebir aynı paketi bir kez iletir.
 - Tüm ölçekler tasarım tercihidir, ölçüm sonucu değildir.
 - `zaman_damgasi_us` vericinin açılıştan beri saydığı mikrosaniyedir. 2³² µs ≈ 71.6 dakikada sıfıra döner.
 
@@ -182,22 +187,29 @@ Gözlemler:
 | Alan adı | Bayt | Veri tipi | Birim | Açıklama |
 |---|---|---|---|---|
 | `protokol_surumu` | 1 | uint8 | — | Sözleşme sürümü. İlk sürüm: 1 |
-| `paket_tipi` | 1 | uint8 | — | 0x01 = darbe olayı, 0x02 = durum |
+| `paket_tipi` | 1 | uint8 | — | 0x01 = darbe olayı, 0x02 = durum, 0x03 = HAM parça |
 | `cihaz_id` | 1 | uint8 | — | Sensör düğümü numarası |
-| `sira_no` | 2 | uint16 | — | Her pakette 1 artar. Kayıp paket tespiti için |
-| `zaman_damgasi_us` | 4 | uint32 | µs | Tetik anı (eşiğin ilk aşıldığı örnek) |
+| `sira_no` | 2 | uint16 | — | ÖZET ve DURUM'un ortak sayacı, her birinde 1 artar (HAM artırmaz). Kayıp paket tespiti için |
+| `zaman_damgasi_us` | 4 | uint32 | µs | Tetik anı (eşiğin ilk aşıldığı örnek). Örneğin FIFO'dan okunduğu an değil: okuma anından, arkasında FIFO'da bekleyen örnek sayısı × 1/3190 s geri gidilir |
 | `tepe_ivme_bilesik` | 2 | uint16 | 0.01 g | √(x²+y²+z²) tepe değeri, ADXL375'ten |
 | `tepe_ivme_x` | 2 | int16 | 0.01 g | Tepe anındaki X ekseni |
 | `tepe_ivme_y` | 2 | int16 | 0.01 g | Tepe anındaki Y ekseni |
 | `tepe_ivme_z` | 2 | int16 | 0.01 g | Tepe anındaki Z ekseni |
 | `tepe_acisal_hiz` | 2 | uint16 | 0.1 °/s | Bileşke açısal hız tepe değeri, MPU6050'den |
-| `darbe_suresi_us` | 2 | uint16 | µs | Bileşke ivmenin eşiğin üstünde kaldığı süre |
-| `delta_v` | 2 | uint16 | mm/s | Darbe penceresinde ivmenin integrali |
-| `hic15` | 2 | uint16 | — | HIC15 (birimsiz) |
-| `seviye` | 1 | uint8 | — | 0 = Yeşil, 1 = Sarı, 2 = Kırmızı. Eşikler: ___ |
-| `bayraklar` | 1 | uint8 | bit alanı | bit0 ADXL375 doydu, bit1 MPU6050 doydu, bit2 düşük pil, bit3 tampon taştı, bit4 test paketi (periyodik ölçüm paketi, darbe değil), bit5-7 ayrılmış |
+| `darbe_suresi_us` | 2 | uint16 | µs | Tetik örneğini içeren, bileşkenin tetik eşiğinin üstünde kaldığı kesintisiz süre |
+| `delta_v` | 2 | uint16 | mm/s | \|∫(a − a_ref) dt\|, ivme vektörünün integrali; a_ref = tetik öncesi 160 örneğin ortalaması. Aralık: \|a − a_ref\| > 2 g (geçici) olan, tetiği içeren bölge. Dikdörtgen yöntem |
+| `hic15` | 2 | uint16 | 0.1 | HIC15 × 10 (ör. 425 → 42.5). Bileşkeden, en çok 15 ms, kümülatif toplam (dikdörtgen) |
+| `seviye` | 1 | uint8 | — | 0 = Yeşil, 1 = Sarı, 2 = Kırmızı. Kartta tepe ivmeye göre: Sarı ≥ 66 g, Kırmızı > 106 g ([7], [8]; bkz. 6. bölüm 2. soru). ADXL doyduysa en az Sarı |
+| `bayraklar` | 1 | uint8 | bit alanı | bit0 ADXL375 doydu, bit1 MPU6050 doydu, bit2 düşük pil, bit3 tampon taştı, bit4–7 ayrılmış. (Hafta 5 kodlarında bit4 "test paketi" idi; sözleşmede kaldırıldı) |
 | `pil_mv` | 2 | uint16 | mV | Pil gerilimi |
-| **Toplam** | **29** | | | |
+| **Sürüm 1 toplamı** | **29** | | | |
+| `adxl_tepe_ornek` | 2 | uint16 | örnek | Sürüm 2 eki. Tepe bileşkenin pencere içindeki sırası (0–479, tetik = 160) |
+| `mpu_tepe_ivme` | 2 | uint16 | 0.01 g | Sürüm 2 eki. Aynı penceredeki MPU6050 ivme bileşkesi tepesi (±16 g, 2048 LSB/g, ofset yok) |
+| `mpu_tepe_dt_us` | 4 | int32 | µs | Sürüm 2 eki. MPU6050 tepesinin okunduğu an − `zaman_damgasi_us` |
+| `mpu_bayrak` | 1 | uint8 | bit alanı | Sürüm 2 eki. bit0 MPU6050 ivmesi doydu, bit1 pencerede MPU örneği yok |
+| **Sürüm 2 toplamı** | **38** | | | |
+
+Sürüm 2 (Hafta 6) düşürme denemesinde iki sensörü karşılaştırmak için eklendi. Sözleşme kuralına uygun olarak yalnız sona eklendi: sürüm 1 okuyucusu (yazılım ekibinin `protokol.py`'si) ilk 29 baytı aynen okur, fazlasını `ek_baytlar` olarak saklar (bilgisayarda denendi: çözüm hatası 0).
 
 ADXL375 doyduysa (`bayraklar` bit0) tepe değer ve HIC15 gerçek değerin altında kalır. Bu olaylar en az Sarı olarak gösterilir.
 
@@ -214,7 +226,35 @@ ADXL375 doyduysa (`bayraklar` bit0) tepe değer ve HIC15 gerçek değerin altın
 | `bayraklar` | 1 | uint8 | bit alanı | Olay paketiyle aynı tanım |
 | **Toplam** | **12** | | | |
 
-Gönderim aralığı: ___ s
+Gönderim aralığı: 1 s.
+
+### Paket tipi 0x03: HAM parça (13 bayt başlık + n × 12 bayt)
+
+| Alan adı | Bayt | Veri tipi | Birim | Açıklama |
+|---|---|---|---|---|
+| `protokol_surumu`, `paket_tipi` | 1 + 1 | uint8 | — | 1, 0x03 |
+| `olay_no` | 2 | uint16 | — | Ait olduğu ÖZET'in `sira_no`'su |
+| `parca_no`, `parca_toplam` | 1 + 1 | uint8 | — | 0'dan başlar; toplam 26 |
+| `ilk_ornek_no` | 2 | uint16 | — | Parçadaki ilk örneğin olay içindeki sırası (0–479) |
+| `n` | 1 | uint8 | adet | Parçadaki örnek sayısı (1–19; 25 × 19 + 5 = 480) |
+| `tetik_zamani_us` | 4 | uint32 | µs | ÖZET'teki `zaman_damgasi_us` ile aynı |
+| her örnek: `ax, ay, az`, `gx, gy, gz` | 6 × 2 | int16 | LSB | ADXL375 ham (kalibre edilmemiş) ve MPU6050 jiroskobu (son okunan değer tutulur) |
+
+Olay penceresi: tetikten önce 160 + sonra 320 = 480 örnek (50 + 100 ms). Tetik örneği 160. sıradadır.
+
+### USB çerçevesi (alıcı kart → bilgisayar)
+`[AA 55][uzunluk uint16][yük][CRC16]`. Yük, ESP-NOW'dan gelen paketin kendisidir (değiştirilmez). CRC-16/CCITT-FALSE (poly 0x1021, başlangıç 0xFFFF), uzunluk + yük üzerinden; kontrol değeri "123456789" → 0x29B1. Alıcı metin basmaz.
+
+### Sürüm 1 sabitleri (pakette yok)
+| Parametre | Değer |
+|---|---|
+| Tetik | bileşke ≥ 10 g (sözleşme). Hedef 8 g, yanlış alarm testi bekliyor (6. bölüm 1. soru) |
+| Kalibrasyon | sabit, 6 yönlü statik kontrolden (4 Aralık 2026): ofset X 6.96, Y 9.40, Z −7.55 LSB; duyarlılık X 19.946, Y 19.451, Z 19.908 LSB/g. Açılışta ofset ölçülmez. Yazılım ekibi de aynı sayıları kullanmalı |
+| ADXL375 doyma tavanı | 4000 LSB (geçici, ölçülecek) |
+| Jiroskop | ±2000 °/s, 16.4 LSB/(°/s); sıfır kayması çıkarılmaz |
+
+### Bilgisayarda doğrulama (kart yokken)
+`hesap.h` bilgisayarda g++ ile derlenip yazılım ekibinin simülatöründen (`_kart_hesabi`) üretilen 300 + 300 olayla karşılaştırıldı: ÖZET'in 8 sayısal alanında uyuşmazlık 0. Verici ve alıcı kodları sensör ve ESP-NOW taklidiyle bilgisayarda çalıştırıldı (%15 paket kaybı, %30 kayıp onay); çıkan bayt akışını yazılım ekibinin ayrıştırıcısı 3/3 olayı 26/26 parçayla tamamladı. Bu bir mantık testidir; kartta çalışma, hesap süresi ve gerçek kayıp ölçülmedi: ___
 
 ---
 
@@ -223,11 +263,11 @@ Gönderim aralığı: ___ s
 1. **Tetik eşiği:** Hedef 8 g: Muay Thai'de kullanılan ağız koruyucu sensörün kayıt tetiği [7]. Kart dururken 100 ms'lik penceredeki tepe 2.06–4.36 g (Hafta 5), yani 8 g'nin altında. Sensör kafa bandında/kaskta olacağı için (iMG dişe bağlı) uygunluğu denenecek. Günlük hareketlerde (koşma, zıplama) yanlış alarm sayısı: ___
 2. **Seviye eşikleri:** İlk sürüm tepe doğrusal ivmeye göre: Yeşil < 66 g, Sarı 66–106 g, Kırmızı > 106 g [7], [8]. Bunlar tanı sınırı değil, risk çerçevesi çapaları. Açısal ivme bantları (4600 / 7900 rad/s²) için MPU6050'nin açısal hızından açısal ivme türetilmesi gerekiyor: ___. HIC15 ve Δv'nin seviyeye katkısı: ___
 3. **Örnekleme hızı:** ADXL375 3200 Hz'de FIFO ile kayıpsız okunabiliyor mu? Ölçülen örnek/s: 3187–3194, FIFO taşması 0 (breadboard, Hafta 5, iki oturum). Bu hızda durağan gürültü std ≈ 15/15/20 LSB (X/Y/Z), 800 Hz'te yarısı; hız ile gürültü arasındaki seçim açık
-4. **HIC15 nerede hesaplanacak:** Sensör düğümünde mi, bilgisayarda mı? Düğümde hesaplanırsa işlem süresi: ___ ms
-5. **Ham veri:** Yalnız olay özeti yeterli mi, yoksa darbe penceresinin ham dalga formu da (birden fazla pakette) gönderilmeli mi?
+4. **HIC15 nerede hesaplanacak:** Karar: kartta (ÖZET'te), bilgisayar ham veriden yeniden hesaplayıp karşılaştırıyor. Kartta işlem süresi: ___ ms (09 her olayda seri porta yazıyor)
+5. **Ham veri:** Karar: 480 örneklik pencere 26 HAM parçayla gönderiliyor. Olay sonrası hesap + gönderim süresince yeni tetik kapalı; bu süre: ___ ms. Bu sürede gelen ikinci darbe kaçar
 6. **Zaman senkronizasyonu:** Vericinin µs saati ile alıcının/bilgisayarın saati nasıl eşleştirilecek? Gecikme ölçümü bu eşleştirmeye bağlı.
-7. **ESP-NOW adresleme:** Yayın (broadcast) mı, alıcının MAC adresine doğrudan (unicast) mı? Şifreleme gerekli mi?
-8. **Paket bütünlüğü:** ESP-NOW'un MAC katmanı kontrolü yeterli mi, ek CRC alanı eklenmeli mi?
+7. **ESP-NOW adresleme:** Karar: unicast (yeniden gönderim için onay gerekiyor). Unicast'te kayıp oranı: ___. Şifreleme gerekli mi: ___
+8. **Paket bütünlüğü:** Kablosuzda ESP-NOW'un MAC katmanı kontrolü; USB'de çerçeve CRC'si. Ek alan eklenmedi
 9. **Menzil ve kayıp:** Kafa ve vücut, sinyali ne kadar zayıflatıyor? Ölçülen menzil: ___ m, kayıp oranı: ___
 10. **Pil süresi:** ≥2 saat hedefi karşılanıyor mu? Ölçülen süre: ___
 11. **Montaj:** Kafa bandı ile kask montajı arasındaki tepe ivme farkı: ___
@@ -296,7 +336,36 @@ Kural: kaynağı olmayan değer ___ bırakıldı. "Ölçülen" değerler Hafta 5
 
 Kaynaklar: [7] Del Vecchio vd. 2026, [8] Jansen vd. 2021 ve [9] Bolger vd. 2025 (bkz. 7. bölüm Kaynaklar), literature-comparison.pdf içindeki makaleler, ADXL375 veri sayfası (Analog Devices) ve Hafta 5 ölçümleri ([docs/hafta5_sensor_dogrulama.md](docs/hafta5_sensor_dogrulama.md)).
 
+## Doğrulama (Hafta 6): statik kontrol ve tekrarlı düşürme
+
+Ayrıntı ve düzenek: [docs/hafta6_statik_ve_dusurme.md](docs/hafta6_statik_ve_dusurme.md). Kod: `firmware/12_statik_kontrol`, `firmware/09_darbe_verici` + `10_cerceveli_alici`, `araclar/dusurme_kaydet.py`, `araclar/dusurme_ozet.py`. Veriler: `data/hafta6_dusurme/`.
+
+**Statik kontrol** (her eksen yerçekimi yönündeyken ~1 g okunmalı):
+
+| Eksen | +1 g konumunda ort (LSB) | −1 g konumunda ort (LSB) | Ofset (LSB) | Duyarlılık (LSB/g) | Kalibrasyonlu bileşke (+ / −, g) |
+|---|---|---|---|---|---|
+| X | 26.91 | −12.99 | 6.96 | 19.95 | 1.005 / 1.001 |
+| Y | 28.85 | −10.06 | 9.40 | 19.45 | 1.001 / 1.011 |
+| Z | 12.36 | −27.46 | −7.55 | 19.91 | 1.003 / 1.008 |
+
+4 Aralık 2026, her konumda 10 s (~31 850 örnek), FIFO taşması 0. Ham çıktı: [`data/hafta6_statik/`](data/hafta6_statik/statik_kontrol_seri_monitor.txt). Kalibrasyonla altı konumun bileşkesi 1.001–1.011 g; kalibrasyonsuz (ofset 0, 20.5 LSB/g) 0.616–1.484 g. Duyarlılıklar veri sayfası aralığında (18.4–22.6 LSB/g); ofsetler X 349, Y 483, Z −379 mg (veri sayfası tipik ±400 mg). Hafta 5'teki durağan Z ortalamasının (12.66–15.22 LSB) beklenenden düşük çıkmasının nedeni Z ofseti. MPU6050 bileşkesi (kalibrasyonsuz, 2048 LSB/g) 0.960–1.083 g. Durağan std bu oturumda X 5.5–5.8, Y 5.7–5.9, Z 7.8–8.2 LSB: Hafta 5'tekinin (14.0–20.5 LSB) yaklaşık %40'ı; aradaki fark kablolar yeniden bastırıldıktan sonra görüldü, nedeni ayrıca doğrulanmadı.
+
+**Tekrarlı düşürme** (4 Aralık 2026; halı üstüne serilmiş ince nevresim, her yükseklikte 5 deneme, elle düz bırakma; düzenek: breadboard + powerbank sert altlıkta, ADXL375 Z ekseni dikey):
+
+| Yükseklik (cm) | n | ADXL375 ort (g) | ADXL375 std (g) | ADXL375 değişkenlik katsayısı | MPU6050 doymayan n | MPU6050 ort (g) | ADXL − MPU fark (g, doymayan) |
+|---|---|---|---|---|---|---|---|
+| 10 | 5 | 15.59 | 2.67 | %17.1 | 5 | 14.27 | 1.32 ± 3.84 |
+| 20 | 5 | 32.41 | 13.20 | %40.7 | 2 | 15.46 | 5.93 ± 0.46 |
+| 30 | 5 | 64.60 | 33.14 | %51.3 | 0 | — | — |
+
+Deneme başına ADXL375 tepeleri (g): 10 cm 16.50, 10.95, 17.32, 15.86, 17.34; 20 cm 21.66, 30.66, 21.13, 53.49, 35.10; 30 cm 84.74, 46.24, 43.65, 113.09, 35.28. ADXL375 hiçbir denemede doymadı; 15 denemenin hepsi 26/26 HAM parçayla geldi, CRC hatası 0. Veriler: [`data/hafta6_dusurme/`](data/hafta6_dusurme/), istatistik `araclar/dusurme_ozet.py` ile (örneklem std, n − 1).
+
+Bulgular: Ortalama ADXL375 tepesi yükseklikle her adımda arttı (10 cm 15.59 g, 20 cm 32.41 g, 30 cm 64.60 g). Değişkenlik katsayısı yükseklikle büyüdü (%17.1, %40.7, %51.3); saçılmanın büyük kısmı elle bırakmada inişin düz olmamasından geliyor: 30 cm'de yamuk düştüğü gözlenen 1. ve 4. denemelerde (84.74 ve 113.09 g) tepe anında yatay bileşen 25.7 ve 51.0 g idi ve tepe tetikten ~20 ms sonra geldi; bu ikisi çıkarılınca 30 cm 41.72 ± 5.73 g (%13.7). MPU6050 10 cm'de doymadı ve ADXL375'ten ortalama 1.32 ± 3.84 g düşük okudu (deneme başına −4.62 ile +5.22 g arası), 20 cm'de 5 denemenin 3'ünde, 30 cm'de 5'in 5'inde ±16 g sınırına dayandı; yani 20 cm ve üstü bu düzenekteki darbeleri yalnız ADXL375 ölçebildi.
+
+Sınırlamalar: elle bırakma (yükseklik ve açı kontrolsüz; bir sonraki adım kılavuzlu bırakma), MPU6050 kalibre edilmedi (2048 LSB/g, ofset yok), iki sensör breadboard'da farklı noktalarda. Breadboard + powerbank kafa değildir; bu değerler kafa darbesine aktarılmaz, algılayıcı ve iletim zincirinin doğrulamasıdır. Aynı gün ilk 10 cm denemeleri karışık yüzeyde yapıldığı için tekrarlandı (ayrı klasörde: `data/ilk_10cm_karisik_yuzey/`).
+
 ## Haftalık Notlar
 
 - [Hafta 4: Sensörsüz ESP-NOW testi](docs/hafta4_espnow_testi.md)
 - [Hafta 5: Sensörlerin breadboard'da doğrulanması](docs/hafta5_sensor_dogrulama.md)
+- [Hafta 6: Statik kontrol ve tekrarlı düşürme denemesi](docs/hafta6_statik_ve_dusurme.md)
