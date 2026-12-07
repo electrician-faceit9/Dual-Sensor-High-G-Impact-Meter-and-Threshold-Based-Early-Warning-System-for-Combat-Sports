@@ -17,6 +17,23 @@
 // Arduino-ESP32 çekirdeği 3.x. Kart: ESP32C3 Dev Module, USB CDC On Boot: Enabled.
 
 #include <SPI.h>
+#include <Wire.h>
+
+// MPU_ACIK = true: MPU6050 09'daki gibi uyandırılır ve 1 kHz'de okunur (değerler kaydedilmez).
+// Neden: 7 Aralık 2026'da MPU kapalıyken (bu kod) ADXL375 gürültüsü 13.6/14.3/20.4 LSB çıktı;
+// MPU'nun çalıştığı 09 ve 12 kayıtlarında 5–8 LSB idi. Bu ayar, farkın MPU'nun durumundan
+// gelip gelmediğini ayırmak için.
+const bool MPU_ACIK = true;
+const int PIN_SDA = 8, PIN_SCL = 9;
+const uint8_t M_ADR = 0x68;
+void mYaz(uint8_t reg, uint8_t v) {
+  Wire.beginTransmission(M_ADR); Wire.write(reg); Wire.write(v); Wire.endTransmission();
+}
+uint8_t mOku(uint8_t reg) {
+  Wire.beginTransmission(M_ADR); Wire.write(reg); Wire.endTransmission(false);
+  Wire.requestFrom(M_ADR, (uint8_t)1);
+  return Wire.available() ? Wire.read() : 0xFF;
+}
 
 const uint32_t SURE_S = 60;
 const uint32_t BEKLE_MS = 3000;
@@ -65,6 +82,16 @@ void setup() {
   aYaz(A_BW_RATE, 0x0F);     // 3200 Hz
   aYaz(A_FIFO_CTL, 0x90);    // stream, watermark 16
   aYaz(A_POWER_CTL, 0x08);
+  if (MPU_ACIK) {
+    Wire.begin(PIN_SDA, PIN_SCL, 400000);
+    uint8_t who = mOku(0x75);
+    Serial.printf("# MPU6050 acik (09 ile ayni ayar), WHO_AM_I = 0x%02X (beklenen 0x68)\n", who);
+    if (who != 0x68) dur("# HATA: MPU6050 WHO_AM_I yanlis");
+    mYaz(0x6B, 0x01); delay(100);
+    mYaz(0x1A, 0x01); mYaz(0x19, 0x00); mYaz(0x1B, 0x18); mYaz(0x1C, 0x18); mYaz(0x38, 0x01);
+  } else {
+    Serial.println("# MPU6050 kapali (dokunulmadi)");
+  }
   Serial.printf("# Ayar: BW_RATE=0x%02X DATA_FORMAT=0x%02X FIFO_CTL=0x%02X POWER_CTL=0x%02X\n",
                 aOku(A_BW_RATE), aOku(A_DATA_FORMAT), aOku(A_FIFO_CTL), aOku(A_POWER_CTL));
   Serial.printf("# Ham LSB, kalibrasyon ve ofset yok. Tipik 20,5 LSB/g (veri sayfasi 18,4-22,6).\n");
@@ -92,6 +119,10 @@ void loop() {
   }
   if (L) Serial.write((const uint8_t *)tampon, L);
   ornek += n;
+  if (MPU_ACIK && (mOku(0x3A) & 0x01)) {          // 09'daki gibi veri hazırsa 14 bayt oku
+    Wire.beginTransmission(M_ADR); Wire.write(0x3B);
+    if (Wire.endTransmission(false) == 0) { Wire.requestFrom(M_ADR, (uint8_t)14); while (Wire.available()) Wire.read(); }
+  }
 
   uint32_t gecen = millis() - bas;
   if (gecen >= SURE_S * 1000) {
