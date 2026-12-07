@@ -348,7 +348,16 @@ Ayrıntı ve düzenek: [docs/hafta6_statik_ve_dusurme.md](docs/hafta6_statik_ve_
 | Y | 28.85 | −10.06 | 9.40 | 19.45 | 1.001 / 1.011 |
 | Z | 12.36 | −27.46 | −7.55 | 19.91 | 1.003 / 1.008 |
 
-4 Aralık 2026, her konumda 10 s (~31 850 örnek), FIFO taşması 0. Ham çıktı: [`data/hafta6_statik/`](data/hafta6_statik/statik_kontrol_seri_monitor.txt). Kalibrasyonla altı konumun bileşkesi 1.001–1.011 g; kalibrasyonsuz (ofset 0, 20.5 LSB/g) 0.616–1.484 g. Duyarlılıklar veri sayfası aralığında (18.4–22.6 LSB/g); ofsetler X 349, Y 483, Z −379 mg (veri sayfası tipik ±400 mg). Hafta 5'teki durağan Z ortalamasının (12.66–15.22 LSB) beklenenden düşük çıkmasının nedeni Z ofseti. MPU6050 bileşkesi (kalibrasyonsuz, 2048 LSB/g) 0.960–1.083 g. Durağan std bu oturumda X 5.5–5.8, Y 5.7–5.9, Z 7.8–8.2 LSB: Hafta 5'tekinin (14.0–20.5 LSB) yaklaşık %40'ı; aradaki fark kablolar yeniden bastırıldıktan sonra görüldü, nedeni ayrıca doğrulanmadı.
+4 Aralık 2026, her konumda 10 s (~31 850 örnek), FIFO taşması 0. Ham çıktı: [`data/hafta6_statik/`](data/hafta6_statik/statik_kontrol_seri_monitor.txt). Kalibrasyonla altı konumun bileşkesi 1.001–1.011 g; kalibrasyonsuz (ofset 0, 20.5 LSB/g) 0.616–1.484 g. Duyarlılıklar veri sayfası aralığında (18.4–22.6 LSB/g); ofsetler X 349, Y 483, Z −379 mg (veri sayfası tipik ±400 mg). Hafta 5'teki durağan Z ortalamasının (12.66–15.22 LSB) beklenenden düşük çıkmasının nedeni Z ofseti. MPU6050 bileşkesi (kalibrasyonsuz, 2048 LSB/g) 0.960–1.083 g. Durağan std bu oturumda X 5.5–5.8, Y 5.7–5.9, Z 7.8–8.2 LSB: Hafta 5'tekinin (14.0–20.5 LSB) yaklaşık %40'ı. Farkın nedeni aşağıdaki gürültü kaydında ayrıldı.
+
+**Hareketsiz gürültü kaydı** (7 Aralık 2026, `firmware/11_ham_gurultu_kaydi`, 60 s, 3200 Hz, FIFO taşması 0; veriler [`data/hafta6_gurultu/`](data/hafta6_gurultu/BENIOKU.md)):
+
+| MPU6050 | std X / Y / Z (LSB) | Gürültü yoğunluğu X / Y / Z (mg/√Hz) |
+|---|---|---|
+| Açık (09 ile aynı ayar, 1 kHz okunuyor) | 4.69 / 4.97 / 6.77 | 5.9 / 6.4 / 8.5 |
+| Kapalı (dokunulmadı) | 13.61 / 14.30 / 20.35 | 17.1 / 18.4 / 25.6 |
+
+Aynı kablolar ve aynı oturumda, MPU6050 açıkken ADXL375 gürültüsü ~3 kat düşük ve veri sayfasının tipik değerine (5 mg/√Hz) yakın. Hafta 5'teki "veri sayfasının 3.6–5 katı" gürültü (02 kodu, MPU'ya dokunmuyordu) MPU kapalı koşuldaydı. Mekanizma ayrılmadı (I2C pinlerinin etkinleştirilmesi ve MPU'nun uyandırılması birlikte değişti). Kartın çalışma kodu 09 MPU'yu hep açık tuttuğu için gerçek çalışma gürültüsü düşük olan; yazılım ekibinin simülatörü `gurultu_3200hz_mpu_acik.csv`'ye göre ayarlanmalı.
 
 **Tekrarlı düşürme** (4 Aralık 2026; halı üstüne serilmiş ince nevresim, her yükseklikte 5 deneme, elle düz bırakma; düzenek: breadboard + powerbank sert altlıkta, ADXL375 Z ekseni dikey):
 
