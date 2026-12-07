@@ -6,6 +6,8 @@ Dövüş sporlarında kafa darbelerini anlık ölçen, giyilebilir darbe ölçer
 
 **Bitirme raporu (Aralık 2026):** [docs/Bitirme_Raporu_Huseyin_Alperen_Ceylan.pdf](docs/Bitirme_Raporu_Huseyin_Alperen_Ceylan.pdf)
 
+**Bitirme posteri (Aralık 2026, 70×110 cm):** [docs/Bitirme_Posteri_Huseyin_Alperen_Ceylan.pdf](docs/Bitirme_Posteri_Huseyin_Alperen_Ceylan.pdf)
+
 ---
 
 ## 1. Proje ve benim alt sistemim
