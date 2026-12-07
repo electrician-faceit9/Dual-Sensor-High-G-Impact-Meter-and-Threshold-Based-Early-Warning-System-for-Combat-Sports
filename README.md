@@ -4,6 +4,8 @@ Dövüş sporlarında kafa darbelerini anlık ölçen, giyilebilir darbe ölçer
 
 > Bu sistem tıbbi tanı koymaz. Ölçülen darbeyi sınıflandırıp uyarı üretir; sarsıntı (concussion) tanısı hekim değerlendirmesi gerektirir.
 
+**Bitirme raporu (Aralık 2026):** [docs/Bitirme_Raporu_Huseyin_Alperen_Ceylan.pdf](docs/Bitirme_Raporu_Huseyin_Alperen_Ceylan.pdf)
+
 ---
 
 ## 1. Proje ve benim alt sistemim
@@ -20,9 +22,9 @@ Dövüş sporlarında kafa darbelerini anlık ölçen, giyilebilir darbe ölçer
   - Tepe ivme, darbe süresi, Δv ve HIC15'i hesaplamak
   - Doyan (saturated) olayları işaretlemek
   - Olay paketini kablosuz göndermek
-- Alıcı ESP32-C3: paketleri alıp USB üzerinden bilgisayara CSV satırı olarak aktarmak.
+- Alıcı ESP32-C3: paketleri alıp değiştirmeden USB çerçevesine koyarak (`AA 55 | uzunluk | yük | CRC-16`) bilgisayara aktarmak.
 
-Bilgisayar tarafındaki arayüz (Python) bu alt sistemin dışındadır: ___
+Bilgisayar tarafındaki arayüz (Python) bu alt sistemin dışındadır; yazılım ekibinin deposu: [yagizes06-byte/bitirme-sinyal-isleme](https://github.com/yagizes06-byte/bitirme-sinyal-isleme)
 
 ---
 
@@ -254,7 +256,7 @@ Olay penceresi: tetikten önce 160 + sonra 320 = 480 örnek (50 + 100 ms). Tetik
 | Jiroskop | ±2000 °/s, 16.4 LSB/(°/s); sıfır kayması çıkarılmaz |
 
 ### Bilgisayarda doğrulama (kart yokken)
-`hesap.h` bilgisayarda g++ ile derlenip yazılım ekibinin simülatöründen (`_kart_hesabi`) üretilen 300 + 300 olayla karşılaştırıldı: ÖZET'in 8 sayısal alanında uyuşmazlık 0. Verici ve alıcı kodları sensör ve ESP-NOW taklidiyle bilgisayarda çalıştırıldı (%15 paket kaybı, %30 kayıp onay); çıkan bayt akışını yazılım ekibinin ayrıştırıcısı 3/3 olayı 26/26 parçayla tamamladı. Bu bir mantık testidir; kartta çalışma, hesap süresi ve gerçek kayıp ölçülmedi: ___
+`hesap.h` bilgisayarda g++ ile derlenip yazılım ekibinin simülatöründen (`_kart_hesabi`) üretilen 300 + 300 olayla karşılaştırıldı: ÖZET'in 8 sayısal alanında uyuşmazlık 0. Verici ve alıcı kodları sensör ve ESP-NOW taklidiyle bilgisayarda çalıştırıldı (%15 paket kaybı, %30 kayıp onay); çıkan bayt akışını yazılım ekibinin ayrıştırıcısı 3/3 olayı 26/26 parçayla tamamladı. Bu bir mantık testidir. Kartta ölçülenler (Hafta 6): hesap süresi 133.7–192.3 ms, pencere dolduktan sonra tetiğin kapalı kaldığı süre 242.5–302.6 ms, masa denemesinde 10/10 ve düşürmede 15/15 olay 26/26 HAM parçayla, CRC hatası 0. Gerçek düşürme verisinde kart ile yazılım ekibinin bağımsız hesabı arasındaki fark yalnızca paket çözünürlüğü kadar (tepe ≤ 0.005 g, HIC15 ≤ 0.05). Bkz. "Doğrulama (Hafta 6)" ve [docs/hafta6_statik_ve_dusurme.md](docs/hafta6_statik_ve_dusurme.md).
 
 ---
 
@@ -262,16 +264,16 @@ Olay penceresi: tetikten önce 160 + sonra 320 = 480 örnek (50 + 100 ms). Tetik
 
 1. **Tetik eşiği:** Hedef 8 g: Muay Thai'de kullanılan ağız koruyucu sensörün kayıt tetiği [7]. Kart dururken 100 ms'lik penceredeki tepe 2.06–4.36 g (Hafta 5), yani 8 g'nin altında. Sensör kafa bandında/kaskta olacağı için (iMG dişe bağlı) uygunluğu denenecek. Günlük hareketlerde (koşma, zıplama) yanlış alarm sayısı: ___
 2. **Seviye eşikleri:** İlk sürüm tepe doğrusal ivmeye göre: Yeşil < 66 g, Sarı 66–106 g, Kırmızı > 106 g [7], [8]. Bunlar tanı sınırı değil, risk çerçevesi çapaları. Açısal ivme bantları (4600 / 7900 rad/s²) için MPU6050'nin açısal hızından açısal ivme türetilmesi gerekiyor: ___. HIC15 ve Δv'nin seviyeye katkısı: ___
-3. **Örnekleme hızı:** ADXL375 3200 Hz'de FIFO ile kayıpsız okunabiliyor mu? Ölçülen örnek/s: 3187–3194, FIFO taşması 0 (breadboard, Hafta 5, iki oturum). Bu hızda durağan gürültü std ≈ 15/15/20 LSB (X/Y/Z), 800 Hz'te yarısı; hız ile gürültü arasındaki seçim açık
-4. **HIC15 nerede hesaplanacak:** Karar: kartta (ÖZET'te), bilgisayar ham veriden yeniden hesaplayıp karşılaştırıyor. Kartta işlem süresi: ___ ms (09 her olayda seri porta yazıyor)
-5. **Ham veri:** Karar: 480 örneklik pencere 26 HAM parçayla gönderiliyor. Olay sonrası hesap + gönderim süresince yeni tetik kapalı; bu süre: ___ ms. Bu sürede gelen ikinci darbe kaçar
+3. **Örnekleme hızı:** ADXL375 3200 Hz'de FIFO ile kayıpsız okunabiliyor mu? Ölçülen örnek/s: 3187–3194, FIFO taşması 0 (breadboard, Hafta 5, iki oturum). Gürültü MPU6050'nin durumuna bağlı çıktı (Hafta 6, 60 s kayıt): MPU6050 açıkken (09'daki çalışma durumu) std 4.69/4.97/6.77 LSB, 5.9–8.5 mg/√Hz, veri sayfasının tipik değerine (5 mg/√Hz) yakın; kapalıyken yaklaşık 3 kat büyük. Hafta 5'teki 15/15/20 LSB kapalı koşuldaydı. Mekanizma ayrılmadı
+4. **HIC15 nerede hesaplanacak:** Karar: kartta (ÖZET'te), bilgisayar ham veriden yeniden hesaplayıp karşılaştırıyor. Kartta işlem süresi: 133.7–192.3 ms (masa denemesi, 10 olay). Sürenin çoğu matematikten değil, FIFO taşmasın diye hesabın her `loop()` turunda tek adım ilerlemesinden geliyor
+5. **Ham veri:** Karar: 480 örneklik pencere 26 HAM parçayla gönderiliyor. Olay sonrası hesap + gönderim süresince yeni tetik kapalı; bu süre: 242.5–302.6 ms (pencere dolduktan sonra, hesap + 27 paket). Tetikten sonraki ilk 100 ms içindeki aşım aynı olaya katılır; yaklaşık 100 ms – 0.4 s arasında gelen ikinci darbe kaçar. Kısaltma yolları rapor 5.4'te
 6. **Zaman senkronizasyonu:** Vericinin µs saati ile alıcının/bilgisayarın saati nasıl eşleştirilecek? Gecikme ölçümü bu eşleştirmeye bağlı.
-7. **ESP-NOW adresleme:** Karar: unicast (yeniden gönderim için onay gerekiyor). Unicast'te kayıp oranı: ___. Şifreleme gerekli mi: ___
+7. **ESP-NOW adresleme:** Karar: unicast (yeniden gönderim için onay gerekiyor). Unicast'te: masa denemesinde 10 olay × 27 paketin hepsi ilk denemede onaylandı, düşürmede 15/15 olay eksiksiz geldi; olay yokken DURUM paketlerinde ~3 dakikalık bir dönemde 104 yeniden gönderim ve 27 vazgeçilen paket oldu (nedeni bilinmiyor). Şifreleme: sağlık verisi olduğu için sonraki sürümde ESP-NOW şifrelemesi (CCMP) açılmalı; şu an şifresiz
 8. **Paket bütünlüğü:** Kablosuzda ESP-NOW'un MAC katmanı kontrolü; USB'de çerçeve CRC'si. Ek alan eklenmedi
 9. **Menzil ve kayıp:** Kafa ve vücut, sinyali ne kadar zayıflatıyor? Ölçülen menzil: ___ m, kayıp oranı: ___
 10. **Pil süresi:** ≥2 saat hedefi karşılanıyor mu? Ölçülen süre: ___
 11. **Montaj:** Kafa bandı ile kask montajı arasındaki tepe ivme farkı: ___
-12. **Δv referansı:** Düşürme testinde çarpma hızı düşme yüksekliğinden hesaplanacak. Hata kaynakları (sürtünme, sekme): ___
+12. **Δv referansı:** Düşürme testinde çarpma hızı düşme yüksekliğinden hesaplanacak. Sonuç (Hafta 6, halı + ince nevresim): düz inen üç 30 cm denemesinde Δv 2.455 ± 0.153 m/s, v_ref 2.426 m/s (oran 1.01), yani sekme küçük. Δv/v_ref oranı 10 cm'de ortalama 0.88, 20 cm'de 0.96. Yamuk inişlerde (30 cm, 1. ve 4.) Δv 0.757 ve 0.869 m/s'de kaldı: Δv bölgesi tetiği içeren kısa ilk temas, asıl çarpma ~20 ms sonra. Öneri: bölgeyi tepe örneğine göre seçmek
 13. **ADXL375 kartının doğrulanması:** DEVID ADXL345 ile aynı (0xE5). Durağanken Z ekseninin yaklaşık 20 LSB olması bekleniyor. Ölçülen (Hafta 5, beş açılış): DEVID 0xE5; durgun ortalama Z = 12.66–15.22 LSB, X = 7.08–9.77 LSB, Y = 6.94–9.16 LSB. Cevap (Hafta 6, altı yüzlü statik kontrol): fark eksen ofsetlerinden; ofset X 6.96, Y 9.40, Z −7.55 LSB (349, 483, −379 mg), duyarlılık 19.45–19.95 LSB/g (veri sayfası 18.4–22.6); kalibrasyonla altı konumda bileşke 1.001–1.011 g. Bkz. "Doğrulama (Hafta 6)".
 
 ---
@@ -284,12 +286,12 @@ Olay penceresi: tetikten önce 160 + sonra 320 = 480 örnek (50 + 100 ms). Tetik
 
 ### Kaynaklar
 
-1. ___, "Intelligent Life Guard: An IoT-Enabled Smart Helmet for Vital Monitoring & Fall Detection," *International Journal of Drug Delivery Technology*, 2026. doi: [10.25258/ijddt.16.35s.5](https://doi.org/10.25258/ijddt.16.35s.5)
-2. ___, "Contact-Triggered Active Bonnet System for Pedestrian Head Injury Mitigation: Multibody Modelling and Experimental Validation," *Sensors*, 2026. doi: [10.3390/s26154743](https://doi.org/10.3390/s26154743)
-3. C. Polvorinos-Fernández, M. Centeno-Cerrato, ___, I. Pavón, "Simultaneous Bench-Based Metrological Characterization of Smartwatches' Accelerometers for Accurate Measurement," *Technologies*, vol. 14, no. 6, art. 356, 2026. doi: [10.3390/technologies14060356](https://doi.org/10.3390/technologies14060356)
+1. Ashok Kumar B, V D P Murthy N, Leela Prasad D, Sandeep V P G, Ramya Krishna G, Sudheer Choudari, "Intelligent Life Guard: An IoT-Enabled Smart Helmet for Vital Monitoring & Fall Detection," *International Journal of Drug Delivery Technology*, vol. 16, no. 35s, 2026. doi: [10.25258/ijddt.16.35s.5](https://doi.org/10.25258/ijddt.16.35s.5)
+2. A. I. Radu, B. A. Tolea, H. Beles, F. B. Scurt, C.-D. Iclodean, "Contact-Triggered Active Bonnet System for Pedestrian Head Injury Mitigation: Multibody Modelling and Experimental Validation," *Sensors*, vol. 26, no. 15, art. 4743, 2026. doi: [10.3390/s26154743](https://doi.org/10.3390/s26154743)
+3. C. Polvorinos-Fernández, M. Centeno-Cerrato, L. Sigcha, C. Asensio, G. de Arcas, I. Pavón, "Simultaneous Bench-Based Metrological Characterization of Smartwatches' Accelerometers for Accurate Measurement," *Technologies*, vol. 14, no. 6, art. 356, 2026. doi: [10.3390/technologies14060356](https://doi.org/10.3390/technologies14060356)
 4. C.-K. Tseng, S.-J. Huang, L.-J. Kau, "Wearable Fall Detection System with Real-Time Localization and Notification Capabilities," *Sensors*, vol. 25, no. 12, art. 3632, 2025. doi: [10.3390/s25123632](https://doi.org/10.3390/s25123632)
-5. ___, "Machine Learning-Based Framework for Pre-Impact Same-Level Fall and Fall-from-Height Detection in Construction Sites Using a Single Wearable Inertial Measurement Unit," *Biosensors*, 2025. doi: [10.3390/bios15090618](https://doi.org/10.3390/bios15090618)
-6. ___, "Square-ring mass triaxial piezoresistive accelerometer with decoupled sensing elements for matched three-axis performance," *Microsystem Technologies*, 2026. doi: [10.1007/s00542-026-06162-6](https://doi.org/10.1007/s00542-026-06162-6)
+5. O. Yuhai, Y. Cho, J. H. Mun, "Machine Learning-Based Framework for Pre-Impact Same-Level Fall and Fall-from-Height Detection in Construction Sites Using a Single Wearable Inertial Measurement Unit," *Biosensors*, vol. 15, no. 9, art. 618, 2025. doi: [10.3390/bios15090618](https://doi.org/10.3390/bios15090618)
+6. J. Wan et al., "Square-ring mass triaxial piezoresistive accelerometer with decoupled sensing elements for matched three-axis performance," *Microsystem Technologies*, vol. 32, art. 177, 2026. doi: [10.1007/s00542-026-06162-6](https://doi.org/10.1007/s00542-026-06162-6)
 7. L. Del Vecchio, M. Climstein, D. A. Brown, "Quantifying Head Impacts in Elite Muay Thai: A Case Study Using Instrumented Mouthguards," *Sports*, vol. 14, art. 111, 2026. doi: [10.3390/sports14030111](https://doi.org/10.3390/sports14030111)
 8. A. E. Jansen, M. McGrath, S. Samorezov, J. Johnston, A. Bartsch, J. Alberts, "Characterizing Head Impact Exposure in Men and Women During Boxing and Mixed Martial Arts," *Orthopaedic Journal of Sports Medicine*, vol. 9, 2021. (66 / 82 / 106 g çapaları [7] üzerinden aktarıldı; özgün makale henüz okunmadı.)
 9. C. Bolger, J. Mara, B. Field, D. B. Pyne, A. J. McKune, "Methods for Capturing and Quantifying Contact Events in Collision Sports," *Sports*, vol. 13, no. 4, art. 102, 2025. doi: [10.3390/sports13040102](https://doi.org/10.3390/sports13040102) (Derleme makalesi. 1–8 g aralığını Paul vd. 2022'ye atıfla veriyor (Bölüm 2.3, [17]); %45/%69 değerinin yanında doğrudan kaynak yok. Bölüm 2.3'ten 27 Kasım 2026'da doğrulandı.)
@@ -310,12 +312,12 @@ Ayrıntılı tablolar (scienceaijournal.com, her biri 12 tam metin makale):
 - **Kafaya takılan tek çalışma:** *Intelligent Life Guard: An IoT-Enabled Smart Helmet* (2026). Ancak darbe ölçmüyor, düşme ve vital bulguları izliyor.
 
 ### 2. Projemizin cevap verdiği boşluk
-Tablonun kendi özeti ortak boşluğu şöyle tarif ediyor: hiçbir çalışma yüksek g aralığını hedeflemiyor ve kafa darbesi sensörü için kalibre edilmiş düşürme testi yapmıyor. Kaput çalışması da giyilebilir sensör yerine simülasyon ve manken kullanıyor. İkinci tablonun özeti de benzer bir boşluğu tarif ediyor: altın standart bir referansa göre doğrulama sütunu büyük ölçüde boş, birkaç çalışma saha koşullarında doğrulama eksikliğini ana araştırma boşluğu olarak belirtiyor ve çalışma örneklemleri çok küçük (tek bir Muay Thai sporcusu gibi). Bizim proje bu boşluğa doğrudan yöneliyor: kafaya takılan, ±200 g aralığındaki ADXL375 ile darbeyi ölçmek ve eşiğe göre triyaj yapmak. Düşürme testi sonuçları: ___
+Tablonun kendi özeti ortak boşluğu şöyle tarif ediyor: hiçbir çalışma yüksek g aralığını hedeflemiyor ve kafa darbesi sensörü için kalibre edilmiş düşürme testi yapmıyor. Kaput çalışması da giyilebilir sensör yerine simülasyon ve manken kullanıyor. İkinci tablonun özeti de benzer bir boşluğu tarif ediyor: altın standart bir referansa göre doğrulama sütunu büyük ölçüde boş, birkaç çalışma saha koşullarında doğrulama eksikliğini ana araştırma boşluğu olarak belirtiyor ve çalışma örneklemleri çok küçük (tek bir Muay Thai sporcusu gibi). Bizim proje bu boşluğa doğrudan yöneliyor: kafaya takılan, ±200 g aralığındaki ADXL375 ile darbeyi ölçmek ve eşiğe göre triyaj yapmak. Düşürme testi sonuçları (Hafta 6): ortalama tepe 10/20/30 cm'de 15.59 / 32.41 / 64.60 g, değişkenlik katsayısı %17.1 / %40.7 / %51.3 (saçılmanın çoğu elle bırakmada yamuk inişten); ADXL375 hiç doymadı, MPU6050 20 cm'de 3/5, 30 cm'de 5/5 doydu. Ayrıntı aşağıda "Doğrulama (Hafta 6)" bölümünde.
 
 ### 3. Ortak ölçütler
 | Ölçüt | Kullanan çalışma | Bizde |
 |---|---|---|
-| Tepe kafa ivmesi, HIC15 | Active Bonnet (Sensors, 2026) | ÖZET paketinde var, ölçüm ___ |
+| Tepe kafa ivmesi, HIC15 | Active Bonnet (Sensors, 2026) | ÖZET paketinde var; düşürmede tepe 10.95–113.09 g, HIC15 2.3–157.9 (Hafta 6) |
 | Örnekleme hızı | Smartwatch metrolojisi (50 Hz), Konumlu düşme sistemi (100 Hz), Muay Thai iMG (1000 Hz) [7] | Hedef 3200 Hz, ölçülen 3187–3194 örnek/s |
 | Kayıt tetik eşiği | Muay Thai iMG: bileşke doğrusal ivme > 8 g [7]; ragbi MEMS temas algılama: 1–8 g, cinsiyet ve mevkiye göre değişiyor [9] | Hedef 8 g, yazılımda şu an 10 g |
 | Şiddet bantları (tepe doğrusal ivme) | Muay Thai iMG: < 66 g, 66–106 g, > 106 g [7], [8] | Yeşil / Sarı / Kırmızı için kullanılacak |
@@ -331,7 +333,7 @@ Kural: kaynağı olmayan değer ___ bırakıldı. "Ölçülen" değerler Hafta 5
 | Darbe eşiği (kayıt tetiği) | 8 g | Dövüş sporunda (Muay Thai) ağız koruyucu sensör, bileşke doğrusal ivme 8 g'yi aşınca kayda başlıyor. Bizde kart dururken 100 ms'lik tepe 2.06–4.36 g, eşiğin altında. Sensör yeri farklı (iMG dişe bağlı, bizimki kafa bandı/kask). Çarpışma sporlarında kullanılan eşikler 1–8 g arasında değişiyor ve en doğru eşik cinsiyete, mevkiye ve ragbi türüne göre farklı; bu yüzden 8 g bizim düzenekte yanlış alarm testiyle doğrulanacak: ___. Yazılımda henüz 10 g. | [7] s. 4–5; [9]; Hafta 5 ölçümü |
 | Seviye sınırları (Yeşil / Sarı / Kırmızı) | Yeşil < 66 g, Sarı 66–106 g, Kırmızı > 106 g (tepe doğrusal ivme) | Muay Thai çalışmasındaki PLA bantları. 66 / 82 / 106 g, hafif travmatik beyin hasarı olasılığının %25 / %50 / %80'ine karşılık gelen çapalar; yazarlara göre tanı sınırı değil, risk çerçevesi. Açısal bantlar (4600 / 7900 rad/s²) için açısal ivme gerekiyor, MPU6050 açısal hız ölçüyor: ___. | [7] s. 2, 7; [8] |
 | Örnekleme hızı | 3200 Hz | Dövüş sporu iMG'si ivme ve jiroskopta 1000 Hz kullanıyor; düşme ve akıllı saat çalışmalarındaki 50–100 Hz yavaş vücut hareketi için. ADXL375'in en yüksek hızı seçildi. Ölçülen 3187–3194 örnek/s, FIFO taşması 0; gürültü 800 Hz'te yarıya iniyor. Ölçüm aralığı: Muay Thai'de kaydedilen en büyük tepe 162.2 g, ADXL375'in ±200 g aralığında. | [7] s. 4, 6; ADXL375 veri sayfası; Hafta 5 ölçümü |
-| Gecikme (darbe → uyarı) | ___ | Literatürdeki tek eşik 130 ms hava yastığı şişme süresi; iş güvenliği bağlamında, dövüş sporuna uymuyor. Ölçülen: tetikten yankıya 102.7–104.4 ms (≈100 ms özet penceresi dahil); kablosuz tek yön tahmini ortanca ≈1.4 ms (kalabalık kafe, RTT/2). | Ön-çarpma düşme (Biosensors, 2025); Hafta 5 ölçümü |
+| Gecikme (darbe → uyarı) | ___ | Literatürdeki tek eşik 130 ms hava yastığı şişme süresi; iş güvenliği bağlamında, dövüş sporuna uymuyor. Ölçülen: tetikten yankıya 102.7–104.4 ms (≈100 ms özet penceresi dahil); kablosuz tek yön tahmini ortanca ≈1.4 ms (kalabalık kafe, RTT/2). Son yazılımda (09) ÖZET hesap bitince çıkıyor: 100 ms pencere + kartta hesap 133.7–192.3 ms (Hafta 6 masa denemesi); uçtan uca gecikme 09 ile ölçülmedi: ___ | Ön-çarpma düşme (Biosensors, 2025); Hafta 5 ölçümü |
 | Ortalama akım | ___ | Literatürdeki tek değer 5 mA (100 Hz, GPS/NB-IoT'li düşme cihazı); ESP32-C3 + ESP-NOW donanımımızdan farklı. Akım henüz ölçülmedi. | Konumlu düşme sistemi |
 
 Kaynaklar: [7] Del Vecchio vd. 2026, [8] Jansen vd. 2021 ve [9] Bolger vd. 2025 (bkz. 7. bölüm Kaynaklar), literature-comparison.pdf içindeki makaleler, ADXL375 veri sayfası (Analog Devices) ve Hafta 5 ölçümleri ([docs/hafta5_sensor_dogrulama.md](docs/hafta5_sensor_dogrulama.md)).
