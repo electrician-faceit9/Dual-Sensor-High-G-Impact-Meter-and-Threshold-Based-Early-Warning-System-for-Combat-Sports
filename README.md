@@ -377,10 +377,14 @@ Deneme başına ADXL375 tepeleri (g): 10 cm 16.50, 10.95, 17.32, 15.86, 17.34; 2
 
 Bulgular: Ortalama ADXL375 tepesi yükseklikle her adımda arttı (10 cm 15.59 g, 20 cm 32.41 g, 30 cm 64.60 g). Değişkenlik katsayısı yükseklikle büyüdü (%17.1, %40.7, %51.3); saçılmanın büyük kısmı elle bırakmada inişin düz olmamasından geliyor: 30 cm'de yamuk düştüğü gözlenen 1. ve 4. denemelerde (84.74 ve 113.09 g) tepe anında yatay bileşen 25.7 ve 51.0 g idi ve tepe tetikten ~20 ms sonra geldi; bu ikisi çıkarılınca 30 cm 41.72 ± 5.73 g (%13.7). MPU6050 10 cm'de doymadı ve ADXL375'ten ortalama 1.32 ± 3.84 g düşük okudu (deneme başına −4.62 ile +5.22 g arası), 20 cm'de 5 denemenin 3'ünde, 30 cm'de 5'in 5'inde ±16 g sınırına dayandı; yani 20 cm ve üstü bu düzenekteki darbeleri yalnız ADXL375 ölçebildi.
 
-Sınırlamalar: elle bırakma (yükseklik ve açı kontrolsüz; bir sonraki adım kılavuzlu bırakma), MPU6050 kalibre edilmedi (2048 LSB/g, ofset yok), iki sensör breadboard'da farklı noktalarda. Breadboard + powerbank kafa değildir; bu değerler kafa darbesine aktarılmaz, algılayıcı ve iletim zincirinin doğrulamasıdır. Aynı gün ilk 10 cm denemeleri karışık yüzeyde yapıldığı için tekrarlandı (ayrı klasörde: `data/ilk_10cm_karisik_yuzey/`).
+Sınırlamalar: elle bırakma (açı kontrolsüz, yükseklik şerit metreyle ölçüldü; bir sonraki adım kılavuzlu bırakma), MPU6050 kalibre edilmedi (2048 LSB/g, ofset yok), iki sensör breadboard'da farklı noktalarda. Breadboard + powerbank kafa değildir; bu değerler kafa darbesine aktarılmaz, algılayıcı ve iletim zincirinin doğrulamasıdır. Aynı gün ilk 10 cm denemeleri karışık yüzeyde yapıldığı için tekrarlandı (ayrı klasörde: `data/ilk_10cm_karisik_yuzey/`).
 
 ## Haftalık Notlar
 
 - [Hafta 4: Sensörsüz ESP-NOW testi](docs/hafta4_espnow_testi.md)
 - [Hafta 5: Sensörlerin breadboard'da doğrulanması](docs/hafta5_sensor_dogrulama.md)
 - [Hafta 6: Statik kontrol ve tekrarlı düşürme denemesi](docs/hafta6_statik_ve_dusurme.md)
+
+## Lisans
+
+Bu proje [MIT Lisansı](LICENSE) ile paylaşılmıştır.
